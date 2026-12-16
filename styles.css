@@ -50,18 +50,11 @@ body {
   color: var(--bone);
   text-decoration: none;
 }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--red);
-  transform: rotate(45deg);
-  color: var(--bone);
-  font: 600 13px "Cinzel", serif;
-  letter-spacing: 1px;
+.brand-icon {
+  display: block;
+  width: 38px;
+  height: 38px;
 }
-.brand-mark::first-line { transform: rotate(-45deg); }
 .brand-name {
   font: 600 16px "Cinzel", serif;
   letter-spacing: 2px;
@@ -222,8 +215,12 @@ h1 em {
 .corner-br { bottom: 6px; right: 6px; border-bottom: 2px solid var(--red-bright); border-right: 2px solid var(--red-bright); }
 .status {
   position: relative;
-  display: inline-block;
-  margin: 12px 0 0 -24px;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  margin: 12px auto 0;
   z-index: 4;
   padding: 13px 18px;
   background: #141416;
@@ -324,10 +321,14 @@ h1 em {
   place-items: center;
   border: 1px solid rgba(159,37,43,.55);
   color: #d1cbc2;
-  font: 600 15px "Cinzel", serif;
-  transform: rotate(45deg);
+  background: rgba(17, 17, 20, .72);
 }
-.tech-icon::first-line { transform: rotate(-45deg); }
+.tech-icon img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
 .tech-card h3 { margin: 0 0 8px; font: 600 19px "Cinzel", serif; }
 .tech-card p {
   margin: 0;
