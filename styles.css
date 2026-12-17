@@ -5,6 +5,8 @@
   --muted: #98949c;
   --red: #9f252b;
   --red-bright: #c63b43;
+  --plum: #281923;
+  --antique: #9b8068;
   --line: rgba(232, 227, 218, 0.12);
 }
 
@@ -13,11 +15,12 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 78% 25%, rgba(159, 37, 43, 0.08), transparent 22rem),
+    radial-gradient(ellipse at 82% 18%, rgba(95, 34, 54, 0.15), transparent 27rem),
+    radial-gradient(ellipse at 8% 68%, rgba(47, 31, 52, 0.13), transparent 30rem),
     linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,.012) 1px, transparent 1px),
     var(--ink);
-  background-size: auto, 64px 64px, 64px 64px, auto;
+  background-size: auto, auto, 64px 64px, 64px 64px, auto;
   color: var(--bone);
   font-family: "Inter", sans-serif;
 }
@@ -41,6 +44,9 @@ body {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(31, 19, 30, .7), rgba(9, 9, 11, .82));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
+  backdrop-filter: blur(10px);
 }
 
 .brand {
@@ -54,6 +60,7 @@ body {
   display: block;
   width: 38px;
   height: 38px;
+  filter: drop-shadow(0 0 8px rgba(159, 37, 43, .28));
 }
 .brand-name {
   font: 600 16px "Cinzel", serif;
@@ -118,6 +125,7 @@ h1 {
   font: 600 clamp(50px, 6vw, 92px)/.92 "Cinzel", serif;
   letter-spacing: -4px;
   text-transform: uppercase;
+  text-shadow: 0 4px 28px rgba(97, 45, 59, .2);
 }
 h1 em {
   color: transparent;
@@ -171,6 +179,17 @@ h1 em {
   position: relative;
   width: min(320px, 100%);
   justify-self: end;
+  isolation: isolate;
+}
+.portrait-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -22px 10px -16px;
+  border: 1px solid rgba(159, 37, 43, .2);
+  background: linear-gradient(180deg, rgba(40, 25, 35, .18), transparent 52%);
+  clip-path: polygon(50% 0, 100% 23%, 100% 100%, 0 100%, 0 23%);
+  pointer-events: none;
+  z-index: -1;
 }
 .portrait-frame {
   position: relative;
@@ -268,19 +287,201 @@ h1 em {
   display: grid;
   grid-template-columns: 60px 1fr 1fr;
   align-items: end;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(155, 128, 104, .2);
 }
-.section-index { color: var(--red); font: 500 12px "IBM Plex Mono", monospace; }
+.section-index { color: var(--antique); font: 500 12px "IBM Plex Mono", monospace; }
 .about h2, .skills h2 {
   margin: 0;
   font: 600 clamp(38px, 4vw, 62px) "Cinzel", serif;
   line-height: 1;
+  text-shadow: 0 4px 24px rgba(97, 45, 59, .18);
 }
 .about-text {
   max-width: 480px;
   justify-self: end;
   color: var(--muted);
   line-height: 1.8;
+}
+
+.projects {
+  position: relative;
+  z-index: 2;
+  max-width: 1380px;
+  margin: auto;
+  padding: 18px clamp(24px, 7vw, 110px) 100px;
+}
+.projects-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  margin-bottom: 38px;
+}
+.projects-heading .section-index { margin-top: 8px; }
+.projects-heading h2 {
+  margin: 0;
+  font: 600 clamp(38px, 4vw, 62px)/1 "Cinzel", serif;
+  text-shadow: 0 4px 24px rgba(97, 45, 59, .18);
+}
+.projects-heading h2::after, .skills h2::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, var(--antique), var(--red), transparent);
+}
+.project-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr);
+  border: 1px solid rgba(155, 128, 104, .2);
+  outline: 1px solid rgba(159, 37, 43, .08);
+  outline-offset: -7px;
+  background: linear-gradient(135deg, rgba(40,25,35,.4), transparent 54%), rgba(14,12,16,.9);
+  box-shadow: inset 0 0 38px rgba(40,25,35,.16), 0 16px 42px rgba(0,0,0,.18);
+}
+.project-card + .project-card { margin-top: 20px; }
+.project-info { padding: clamp(28px, 4vw, 54px); }
+.project-kicker {
+  margin: 0 0 18px;
+  color: var(--red-bright);
+  font: 500 10px "IBM Plex Mono", monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.project-kicker span { color: var(--muted); padding: 0 5px; }
+.project-info h3 {
+  margin: 0 0 22px;
+  font: 600 clamp(34px, 4vw, 54px)/1.08 "Cinzel", serif;
+}
+.project-description {
+  max-width: 540px;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.project-tags li {
+  padding: 8px 10px;
+  border: 1px solid rgba(155,128,104,.2);
+  color: #d0c3b6;
+  font: 10px "IBM Plex Mono", monospace;
+}
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--bone);
+  font: 500 11px "IBM Plex Mono", monospace;
+  letter-spacing: .5px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.project-link span { color: var(--red-bright); transition: transform .2s ease; }
+.project-link:hover span { transform: translate(3px, -3px); }
+.project-video {
+  align-self: center;
+  margin: 24px 24px 24px 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(232,227,218,.14);
+  background: #050506;
+}
+.project-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.project-media-gallery {
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 24px 24px 0;
+}
+.project-media-item .project-video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0 0 10px;
+}
+.project-media-item > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #c8c2bb;
+  font: 500 10px "IBM Plex Mono", monospace;
+  letter-spacing: .5px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.project-media-item > a span { color: var(--red-bright); }
+.project-media-item > a:hover { color: var(--bone); }
+.project-video-link {
+  position: relative;
+  display: block;
+  color: var(--bone);
+  text-decoration: none;
+}
+.project-video-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9,9,11,.05) 35%, rgba(9,9,11,.82));
+  transition: background .25s ease;
+}
+.project-video-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.video-play {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--red);
+  transform: translate(-50%, -50%);
+  transition: background .25s ease, transform .25s ease;
+}
+.video-play svg {
+  width: 25px;
+  height: 25px;
+}
+.video-link-label {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 11px "IBM Plex Mono", monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.video-link-label span { color: var(--red-bright); }
+.project-video-link:hover img { transform: scale(1.025); }
+.project-video-link:hover::after { background: linear-gradient(180deg, rgba(9,9,11,.02) 35%, rgba(9,9,11,.72)); }
+.project-video-link:hover .video-play { background: var(--red-bright); transform: translate(-50%, -50%) scale(1.06); }
+.project-video-link:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 4px; }
+.project-video-link:focus-visible img {
+  transform: scale(1.025);
 }
 
 .skills {
@@ -294,15 +495,25 @@ h1 em {
 .tech-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid rgba(155,128,104,.2);
+  border-bottom: 1px solid rgba(155,128,104,.2);
 }
 .tech-card {
   position: relative;
   min-height: 270px;
   padding: 34px 28px;
-  border-right: 1px solid var(--line);
+  border-right: 1px solid rgba(155,128,104,.15);
   transition: .3s ease;
+}
+.tech-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  width: 24px;
+  height: 1px;
+  background: var(--antique);
+  opacity: .65;
 }
 .tech-card:last-child { border-right: 0; }
 .tech-card:hover { background: rgba(159,37,43,.08); transform: translateY(-6px); }
@@ -338,6 +549,103 @@ h1 em {
   letter-spacing: 1px;
 }
 
+.contact {
+  position: relative;
+  z-index: 2;
+  max-width: 1380px;
+  margin: auto;
+  padding: 72px clamp(24px, 7vw, 110px) 110px;
+  border-top: 1px solid rgba(155,128,104,.2);
+}
+.contact-heading {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr;
+  align-items: end;
+  gap: 0;
+  margin-bottom: 36px;
+}
+.contact-heading .section-index { align-self: start; margin-top: 8px; }
+.contact-heading h2 {
+  margin: 0;
+  font: 600 clamp(38px, 4vw, 62px)/1 "Cinzel", serif;
+  text-shadow: 0 4px 24px rgba(97,45,59,.18);
+}
+.contact-heading h2::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, var(--antique), var(--red), transparent);
+}
+.contact-intro {
+  max-width: 390px;
+  justify-self: end;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.contact-card {
+  position: relative;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px 26px;
+  overflow: hidden;
+  border: 1px solid rgba(155,128,104,.2);
+  background: linear-gradient(120deg, rgba(40,25,35,.28), rgba(14,12,16,.82));
+  color: var(--bone);
+  text-decoration: none;
+  transition: border-color .25s ease, transform .25s ease, background .25s ease;
+}
+.contact-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26px;
+  width: 28px;
+  height: 1px;
+  background: var(--red-bright);
+  opacity: .8;
+}
+.contact-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(198,59,67,.55);
+  background: linear-gradient(120deg, rgba(56,28,42,.48), rgba(14,12,16,.9));
+}
+.contact-card:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 3px;
+}
+.contact-card-index {
+  color: var(--antique);
+  font: 500 9px "IBM Plex Mono", monospace;
+  letter-spacing: 1.5px;
+}
+.contact-value {
+  padding-right: 28px;
+  overflow-wrap: anywhere;
+  color: #d7d0c8;
+  font: 500 13px "IBM Plex Mono", monospace;
+}
+.contact-arrow {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  color: var(--red-bright);
+  font: 15px "IBM Plex Mono", monospace;
+  transition: transform .2s ease;
+}
+.contact-card:hover .contact-arrow { transform: translate(3px, -3px); }
+
 footer {
   position: relative;
   z-index: 2;
@@ -356,6 +664,10 @@ footer {
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr 380px; gap: 4%; }
   h1 { font-size: clamp(44px, 7vw, 68px); }
+  .project-card { grid-template-columns: 1fr; }
+  .project-video { width: calc(100% - 48px); margin: 0 24px 24px; }
+  .project-media-gallery { width: calc(100% - 48px); margin: 0 24px 24px; }
+  .project-media-item .project-video { width: 100%; margin: 0 0 10px; }
   .tech-grid { grid-template-columns: repeat(2, 1fr); }
   .tech-card:nth-child(2) { border-right: 0; }
   .tech-card:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -364,8 +676,8 @@ footer {
 @media (max-width: 720px) {
   .topbar { height: 76px; }
   .brand-name { display: none; }
-  nav { gap: 18px; }
-  nav a { font-size: 10px; }
+  nav { gap: 12px; }
+  nav a { font-size: 9px; letter-spacing: 1px; }
   .hero {
     min-height: auto;
     grid-template-columns: 1fr;
@@ -377,6 +689,16 @@ footer {
   .button { width: 100%; }
   .about { grid-template-columns: 40px 1fr; gap: 12px; }
   .about-text { grid-column: 2; justify-self: start; }
+  .contact { padding: 64px 24px 80px; }
+  .contact-heading { grid-template-columns: 40px 1fr; gap: 12px; }
+  .contact-intro { grid-column: 2; justify-self: start; margin-top: 14px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-card { min-height: 104px; padding: 20px; }
+  .projects-heading { gap: 24px; }
+  .project-info { padding: 28px 22px; }
+  .project-video { width: calc(100% - 32px); margin: 0 16px 16px; }
+  .project-media-gallery { width: calc(100% - 32px); margin: 0 16px 16px; gap: 10px; }
+  .project-media-gallery { grid-template-columns: 1fr; }
   .tech-grid { grid-template-columns: 1fr; }
   .tech-card { border-right: 0; border-bottom: 1px solid var(--line); }
   .tech-card:last-child { border-bottom: 0; }

@@ -23,7 +23,9 @@
     <nav aria-label="Navegação principal">
       <a class="active" href="#inicio">Inicio</a>
       <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
       <a href="#habilidades">Habilidades</a>
+      <a href="#contato">Contato</a>
     </nav>
   </header>
 
@@ -41,15 +43,15 @@
           <h2>AI Programmer <i>/</i> Gameplay Programmer</h2>
         </div>
         <p class="intro">
-          Construindo sistemas inteligentes e mundos interativos com código,
-          criatividade e precisão técnica.
+          Construindo sistemas inteligentes em mundos interativos com código e
+          criatividade para entreter e gerar experiências incríveis. 
         </p>
         <div class="actions">
           <a class="button button-primary" href="#habilidades">
             Explorar portfólio
             <span aria-hidden="true">↗</span>
           </a>
-          <a class="button button-ghost" href="mailto:">Entrar em contato</a>
+          <a class="button button-ghost" href="#contato">Entrar em contato</a>
         </div>
       </div>
 
@@ -72,9 +74,149 @@
         <h2>Entre lógica e imaginação.</h2>
       </div>
       <p class="about-text">
-        Sou um desenvolvedor focado em inteligência artificial e programação de jogos.
-        Meu trabalho une sistemas robustos, design técnico e narrativas envolventes.
+        Sou um desenvolvedor focado em programação de inteligência artificial para NPCs e programação de gameplay.
+        Meu trabalho une sistemas robustos de IA com técnicas de Aprendizado por Reforço e IA baseada em regras como Árvores de Comportamento,
+        além do desenvolvimento de gameplay com integração entre os cenários, animações e sistemas. 
       </p>
+    </section>
+
+    <section class="projects" id="projetos">
+      <div class="projects-heading">
+        <p class="section-index">II.</p>
+        <div>
+          <p class="eyebrow"><span></span> Em desenvolvimento</p>
+          <h2>Projetos</h2>
+        </div>
+      </div>
+      <article class="project-card">
+        <div class="project-info">
+          <p class="project-kicker">Jogo autoral <span>／</span> Survival horror</p>
+          <h3>A Maldição<br>de Creta</h3>
+          <p class="project-description">
+            Uma releitura sombria do mito grego do labirinto do Minotauro. Preso em
+            corredores que mudam a cada partida, o jogador precisa sobreviver a uma
+            criatura que aprende e se adapta às suas ações.
+          </p>
+          <p class="project-description">
+            O labirinto é gerado proceduralmente, tornando cada jornada única.
+            A inteligência do Minotauro usa aprendizado por reforço com Q-Learning
+            para aprender com o comportamento do jogador.
+          </p>
+          <ul class="project-tags" aria-label="Tecnologias e características">
+            <li>Unreal Engine</li>
+            <li>Q-Learning</li>
+            <li>Geração procedural</li>
+            <li>Survival horror</li>
+          </ul>
+          <a class="project-link" href="https://drive.google.com/file/d/11kt_hKlJdyHIbCnVP6mBMGm9GEj6_OSX/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            Assistir à última atualização
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="project-video">
+          <iframe
+            src="https://drive.google.com/file/d/11kt_hKlJdyHIbCnVP6mBMGm9GEj6_OSX/preview"
+            title="Vídeo de desenvolvimento de A Maldição de Creta"
+            loading="lazy"
+            allow="autoplay"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-info">
+          <p class="project-kicker">Jogo autoral <span>／</span> Survival horror</p>
+          <h3>Something In<br>The DarK</h3>
+          <p class="project-description">
+            Preso em um cômodo com um monstro à espreita, o jogador precisa encontrar
+            a chave e escapar antes de ser capturado. A criatura é controlada por uma
+            inteligência artificial construída com árvores de comportamento.
+          </p>
+          <p class="project-description">
+            Enquanto caça o sobrevivente, o monstro apaga as luzes por onde passa,
+            mergulhando o ambiente na escuridão e aumentando a tensão a cada instante.
+          </p>
+          <ul class="project-tags" aria-label="Tecnologias e características">
+            <li>Survival horror</li>
+            <li>Árvores de comportamento</li>
+            <li>Stealth</li>
+            <li>Iluminação dinâmica</li>
+          </ul>
+          <a class="project-link" href="https://www.youtube.com/watch?v=G3Jxjruk_uw" target="_blank" rel="noopener noreferrer">
+            Assistir ao vídeo do jogo
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <a
+          class="project-video project-video-link"
+          href="https://www.youtube.com/watch?v=G3Jxjruk_uw"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Assistir Something In The DarK no YouTube">
+          <img
+            src="https://img.youtube.com/vi/G3Jxjruk_uw/hqdefault.jpg"
+            alt="Prévia do jogo Something In The DarK"
+            loading="lazy"
+            decoding="async">
+          <span class="video-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M8 5v14l11-7z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="video-link-label">Assistir no YouTube <span aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+      <article class="project-card">
+        <div class="project-info">
+          <p class="project-kicker">Experimento de IA <span>／</span> Aprendizado por reforço</p>
+          <h3>Castelo<br>Gótico</h3>
+          <p class="project-description">
+            Em um castelo gótico, um mago precisa aprender o momento certo de ativar
+            uma armadilha de chão para derrotar o zumbi que se aproxima.
+          </p>
+          <p class="project-description">
+            Com Q-Learning, o NPC aprende padrões dos inimigos. Os dados desse
+            aprendizado ficam armazenados em um banco de dados SQLite local, integrado
+            ao jogo.
+          </p>
+          <ul class="project-tags" aria-label="Tecnologias e características">
+            <li>Aprendizado por reforço</li>
+            <li>Q-Learning</li>
+            <li>SQLite</li>
+            <li>IA para NPCs</li>
+          </ul>
+        </div>
+        <div class="project-media-gallery" aria-label="Vídeos do projeto Castelo Gótico">
+          <div class="project-media-item">
+            <div class="project-video">
+              <iframe
+                src="https://drive.google.com/file/d/105g8D51CeYfc2HwCMhKlJJNtH8NgDnox/preview"
+                title="Vídeo 1 do projeto Castelo Gótico"
+                loading="lazy"
+                allow="autoplay"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <a href="https://drive.google.com/file/d/105g8D51CeYfc2HwCMhKlJJNtH8NgDnox/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Abrir vídeo 01 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="project-media-item">
+            <div class="project-video">
+              <iframe
+                src="https://drive.google.com/file/d/16X_-HPjZgoh9d7p4QFrAdAhOaBwo-A8_/preview"
+                title="Vídeo 2 do projeto Castelo Gótico"
+                loading="lazy"
+                allow="autoplay"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <a href="https://drive.google.com/file/d/16X_-HPjZgoh9d7p4QFrAdAhOaBwo-A8_/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Abrir vídeo 02 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="skills" id="habilidades">
@@ -115,6 +257,41 @@
           <h3>Blender</h3>
           <p>3D & visualization</p>
         </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contact-title">
+      <div class="contact-heading">
+        <p class="section-index">III.</p>
+        <div>
+          <p class="eyebrow"><span></span> Vamos conversar</p>
+          <h2 id="contact-title">Contato</h2>
+        </div>
+        <p class="contact-intro">
+          Tem uma ideia, um projeto ou quer trocar experiências? Entre em contato.
+        </p>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:kaiqueryan312@gmail.com">
+          <span class="contact-card-index">01 / E-MAIL</span>
+          <span class="contact-value">kaiqueryan312@gmail.com</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-card" href="tel:+5511932157660">
+          <span class="contact-card-index">02 / TELEFONE</span>
+          <span class="contact-value">(+55) 11 932157660</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/kaique-ryan-292833187/" target="_blank" rel="noopener noreferrer">
+          <span class="contact-card-index">03 / LINKEDIN</span>
+          <span class="contact-value">kaique-ryan-292833187</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="contact-card" href="https://github.com/kaiqueryan" target="_blank" rel="noopener noreferrer">
+          <span class="contact-card-index">04 / GITHUB</span>
+          <span class="contact-value">github.com/kaiqueryan</span>
+          <span class="contact-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   </main>
